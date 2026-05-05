@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Absensi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Monitoring Absensi</h1>
+
+    <div class="row">
+        
+        <div class="col-md-6">
+            <h3 class="text-success text-center">Hadir</h3>
+            <table class="table table-sm table-striped border">
+                <thead class="table-success">
+                    <tr>
+                        <th>NIM</th>
+                        <th>Nama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${listHadir}">
+                        <td th:text="${p.nim}"></td>
+                        <td th:text="${p.nama}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(listHadir)}">
+                        <td colspan="2" class="text-center text-muted">Kosong</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-6">
+            <h3 class="text-danger text-center">Tidak Hadir</h3>
+            <table class="table table-sm table-striped border">
+                <thead class="table-danger">
+                    <tr>
+                        <th>NIM</th>
+                        <th>Nama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${listTidakHadir}">
+                        <td th:text="${p.nim}"></td>
+                        <td th:text="${p.nama}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(listTidakHadir)}">
+                        <td colspan="2" class="text-center text-muted">Kosong</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div> 
+</div>
+
+</body>
+</html>
